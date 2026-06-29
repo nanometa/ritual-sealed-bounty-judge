@@ -1,0 +1,35 @@
+# Foundry configuration for the Privacy-Preserving AI Bounty Judge
+# Docs: https://book.getfoundry.sh/reference/config/
+
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+# Pin the Solidity compiler to the version targeted by the contracts (Req 9.1).
+solc_version = "0.8.24"
+# EVM target compatible with Solidity 0.8.24.
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+# The Advanced Track contract encodes the full 30-field LLM precompile request in one
+# abi.encode call, which exceeds the legacy codegen stack limit; the IR pipeline handles it.
+via_ir = true
+
+[rpc_endpoints]
+ritual = "https://rpc.ritualfoundation.org"
+
+[etherscan]
+ritual = { key = "unused", url = "https://rpc.ritualfoundation.org/api/verify", chain = 1979 }
+
+[fuzz]
+# Property-based / fuzz tests run at least 100 iterations; 256 is the
+# recommended default for this project (design Testing Strategy).
+runs = 256
+
+[invariant]
+# Stateful invariant testing configuration for lifecycle invariants.
+runs = 256
+depth = 64
+
+# See more config options https://book.getfoundry.sh/reference/config/
